@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    scroll-padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    overflow-wrap: break-word;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  p, li {
+    text-wrap: pretty;
+  }
+
+  :where(a, code) {
+    overflow-wrap: anywhere;
+  }
+
+  input, select, textarea, button {
+    font: inherit;
+  }
+}
+
+/* Touch-friendly target minimums on coarse pointer / mobile screens */
+@media (pointer: coarse) {
+  :where(input:not([type="checkbox"], [type="radio"], [type="color"]), select, textarea) {
+    min-block-size: 44px;
+  }
+}
+
+/* Accessible native modal dialog scroll containment & backdrop */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  max-width: calc(100vw - 1.5rem);
+  max-height: calc(100dvh - 2rem);
+}
+
+dialog::backdrop {
+  background: rgba(15, 23, 42, 0.62);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Tabular numbers for election counts, percentages, and timers */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Print layout for Digital Vote Receipt */
+@media print {
+  body {
+    background: #ffffff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only-receipt {
+    box-shadow: none !important;
+    border: 2px solid #0f172a !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
